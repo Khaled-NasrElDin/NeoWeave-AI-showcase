@@ -2,11 +2,11 @@
 
 # NeoWeave AI
 
-### Intelligent Enterprise Integration, Built for Reliability
+### ERP integration you can verify
 
-**Connect complex systems. Protect trusted data. Keep critical information fresh.**
+**An integration engine that publishes only verified data, never retries a write blindly, keeps every field with its owner, and turns failures into regression tests. AI assists with mapping design, under human review.**
 
-[Explore the project website](https://Khaled-NasrElDin.github.io/NeoWeave-AI-showcase/) · [Architecture overview](docs/architecture.svg) · [Technical overview](TECHNICAL_OVERVIEW.md)
+[**Try the interactive simulation**](https://Khaled-NasrElDin.github.io/NeoWeave-AI-showcase/demo.html) · [Project website](https://Khaled-NasrElDin.github.io/NeoWeave-AI-showcase/) · [Technical overview](TECHNICAL_OVERVIEW.md) · [Architecture](docs/architecture.svg)
 
 </div>
 
@@ -14,22 +14,33 @@
 
 ## What is NeoWeave AI?
 
-NeoWeave AI is an independently developed enterprise integration platform project focused on the difficult parts of connecting ERP systems, APIs, and business applications: **consistent data, operational resilience, multi-tenant isolation, and freshness-aware synchronization**.
+NeoWeave AI is an independently developed enterprise integration engine. It focuses on the cases that break ordinary ERP connectors: partial or inconsistent data, writes whose outcome is unknown, several systems disagreeing about the same record, limited API capacity, and responses that report success while carrying an error.
 
-Rather than treating integration as simple record transfer, the project explores how an integration engine can make reliable decisions when upstream systems are inconsistent, responses are ambiguous, networks fail, or APIs have limited capacity.
+> All functions below are verified by the engine's automated test suite on simulated ERP sources. The engine has not yet been connected to a live ERP.
 
-> **Project status:** Active development. The capabilities described here reflect project architecture and development work; they are not claims of production deployment or a verified ability to process millions of live ERP records. Scale to millions of records is a design goal.
+## Functions you can try
 
-## Core capabilities
+The [interactive simulation](https://Khaled-NasrElDin.github.io/NeoWeave-AI-showcase/demo.html) runs in your browser and walks through each function step by step, with synthetic data.
 
-| Capability | What it addresses |
+| Function | What it guarantees |
 | --- | --- |
-| **Verified synchronization** | Avoids publishing partially trusted or inconsistent business data. |
-| **Freshness Guardian** | Prioritizes synchronization work using freshness, workload pressure, and API constraints, targeting near-real-time updates where feasible. |
-| **Adaptive Reliability Feedback Loop (ARFL)** | Captures integration anomalies and turns them into repeatable offline regression scenarios. Learning and validation are controlled rather than self-deploying code changes. |
-| **Tenant-aware boundaries** | Designs for separation of customer data, source identities, and operational workloads. |
-| **Recovery-oriented workflows** | Handles retries, uncertain remote outcomes, and evidence-driven recovery. |
-| **Observability** | Makes incidents, synchronization status, and reliability signals visible for operators. |
+| **Verified publication** | Downstream systems only see complete, accepted versions of a document. An incomplete update or a crash during publication never exposes partial data. |
+| **Safe write-back** | Writes to an ERP leave only from an approved, recorded intent. When the ERP does not answer, the engine looks the operation up before any retry instead of resending on a guess. This guarantee holds where the ERP supports looking an operation up. |
+| **Field ownership** | Every field has one owning system. A system that does not own a field cannot overwrite it; values computed by the platform stay separate from ERP data and are never written back. |
+| **Freshness Guardian** | Under limited API capacity, the stalest data is processed first and background work is reduced. Every freshness figure states its evidence, and untrustworthy timestamps are reported as "unavailable" instead of invented numbers. |
+| **Learning from failures (ARFL)** | An unexpected ERP response is captured, anonymized and turned into a repeatable regression test, replayed offline and promoted by a person. The engine never changes its own code. |
+| **AI-assisted mapping** | The assistant profiles a source and drafts a field mapping with its reasoning. Drafts are previewed and approved by an independent reviewer before activation; no model runs per record. |
+
+## Stack
+
+| Layer | Technology |
+| --- | --- |
+| Reliability core | Python 3.11 to 3.13, standard library only |
+| Storage | SQLite durable store with crash-safe publication |
+| API layer | FastAPI, Pydantic v2, SQLAlchemy 2, Uvicorn, HTTPX |
+| AI assistance | Provider-agnostic mapping assistant; deterministic stand-in by default, optional external model provider off by default |
+| Operator console | HTML, CSS, vanilla JavaScript |
+| Quality | pytest regression suite of several hundred tests, including crash-recovery tests in separate processes; GitHub Actions on Ubuntu and Windows, Python 3.11, 3.12 and 3.13, for every change |
 
 ## How the pieces fit together
 
@@ -37,37 +48,17 @@ Rather than treating integration as simple record transfer, the project explores
 
 The diagram is a **conceptual public overview**, not a representation of confidential implementation details.
 
-## Real-time, with correctness first
-
-NeoWeave AI targets **fresh, timely enterprise data**, but it does not treat *real-time* as an unconditional promise. Network behavior, ERP availability, rate limits, and source-side contracts impose practical limits. The Freshness Guardian focuses available capacity on the work that most needs attention while preserving correctness safeguards.
-
-## Designed for scale
-
-The long-term design goal is to support **millions of records across heterogeneous enterprise systems and multiple tenants**. Synthetic tests and benchmarks are part of development, but synthetic queue admission is not the same as proven end-to-end production throughput.
-
 ## What this repository contains
 
-- A product-facing overview of NeoWeave AI
+- A product overview of NeoWeave AI and its technology
+- A browser-based simulation of the engine's verified behaviors, written for this showcase
 - A high-level, non-sensitive architecture diagram
 - A static website suitable for GitHub Pages
-- A transparent statement of development status and claim boundaries
 
-**It does not contain the private integration engine**, including Python services, mapping logic, operational rules, configurations, tenant records, private tests, credentials, or proprietary source code.
-
-## View the website
-
-After GitHub Pages is enabled for this repository, the public product website will be available at:
-
-**https://Khaled-NasrElDin.github.io/NeoWeave-AI-showcase/**
-
-In GitHub: **Settings → Pages → Build and deployment → Deploy from a branch → `main` → `/docs` → Save**.
+**It does not contain the private integration engine**: no engine source code, tests, schemas, mapping logic, recovery algorithms, AI prompts, configurations, tenant records or credentials. The simulation is a simplified illustration, not engine code.
 
 ## Project and intellectual property
 
-The product, screenshots, documentation, and architecture descriptions are presented for informational and portfolio purposes. **No license to reuse or redistribute the content is granted by this repository.** Lack of a license does not prevent others from viewing or downloading public files, and does not revoke applicable legal exceptions.
+The product, screenshots, documentation, simulation and architecture descriptions are presented for informational and portfolio purposes. **No license to reuse or redistribute the content is granted by this repository.** Lack of a license does not prevent others from viewing or downloading public files, and does not revoke applicable legal exceptions.
 
 For professional inquiries, reach out through my [LinkedIn profile](https://www.linkedin.com/in/khaled-nasreldin/).
-
----
-
-*NeoWeave AI is an evolving engineering project. Public descriptions are intentionally separated from private implementation details.*

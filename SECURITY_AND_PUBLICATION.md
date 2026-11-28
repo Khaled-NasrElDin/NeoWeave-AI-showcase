@@ -7,10 +7,18 @@
 - [ ] Start this showcase from an entirely fresh Git history.
 - [ ] Review every file, including SVG, HTML comments, image metadata, and linked URLs.
 - [ ] Confirm no credentials, tokens, API keys, customer data, real ERP payloads, database files, logs, stack traces, sensitive infrastructure URLs, or private addresses exist.
-- [ ] Confirm no original backend Python, implementation-specific JavaScript, SQL schema, mapping contracts, recovery algorithms, tests, or source maps have been copied.
+- [ ] Confirm no original backend Python, implementation-specific JavaScript, SQL schema, mapping contracts, recovery algorithms, tests, or source maps have been copied. The browser simulation is written for the showcase and illustrates behavior only.
 - [ ] Recheck marketing claims against the *current* Codex worktree and verified tests.
 - [ ] Inspect the Git commit history before publishing.
 - [ ] Check that links do not reveal a private GitHub repository or service endpoint.
+
+## Before every update
+
+- [ ] The update follows a merged work order in the private repository and adds a visible capability, new proof or a new measurement.
+- [ ] Every statement matches an entry marked PROVEN or PARTIAL in the private evidence ledger; nothing not yet proven is presented as available.
+- [ ] Leak scan passed: no source files or code beyond short illustrative pseudo-code, no tests, schemas, prompts, configurations, logs with non-synthetic data, secrets, local file paths, or links to the private repository.
+- [ ] One contributor drafts the update; the other checks it; the product owner approves publication.
+- [ ] The showcase presents only functions verified by the engine's tests, the stack and the architecture: no roadmap, plans or progress reports.
 
 ## What visitors can still copy
 
