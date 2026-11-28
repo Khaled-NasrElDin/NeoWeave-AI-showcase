@@ -2,11 +2,11 @@
 
 # NeoWeave AI
 
-### Intelligent Enterprise Integration, Built for Reliability
+### Connect any ERP that has an API. AI drafts the integration; a deterministic engine proves it.
 
-**Connect complex systems. Protect trusted data. Keep critical information fresh.**
+**AI does the integration engineering work that slows teams down. Nothing it proposes is trusted, published or written to an ERP until the engine has verified it.**
 
-[Explore the project website](https://Khaled-NasrElDin.github.io/NeoWeave-AI-showcase/) · [Architecture overview](docs/architecture.svg) · [Technical overview](TECHNICAL_OVERVIEW.md)
+[Explore the project website](https://Khaled-NasrElDin.github.io/NeoWeave-AI-showcase/) · [Architecture overview](docs/architecture.svg) · [Technical overview](TECHNICAL_OVERVIEW.md) · [Updates](UPDATES.md)
 
 </div>
 
@@ -14,22 +14,66 @@
 
 ## What is NeoWeave AI?
 
-NeoWeave AI is an independently developed enterprise integration platform project focused on the difficult parts of connecting ERP systems, APIs, and business applications: **consistent data, operational resilience, multi-tenant isolation, and freshness-aware synchronization**.
+NeoWeave AI is an independently developed enterprise integration engine. It targets the parts of ERP integration that take the most engineering time and cause the most damage when they go wrong: understanding each customer's ERP, designing mappings, discovering edge cases, recovering from ambiguous failures, and proving that the data downstream systems see is correct.
 
-Rather than treating integration as simple record transfer, the project explores how an integration engine can make reliable decisions when upstream systems are inconsistent, responses are ambiguous, networks fail, or APIs have limited capacity.
+The vision has two halves:
 
-> **Project status:** Active development. The capabilities described here reflect project architecture and development work; they are not claims of production deployment or a verified ability to process millions of live ERP records. Scale to millions of records is a design goal.
+* **A verified core.** Readers only see accepted, immutable versions of business documents. Writes to an ERP leave only from an approved, exact-intent journal. When the outcome of a write is unknown, the engine looks it up before any retry instead of blindly sending it again. Every field has an owner that other sources cannot overwrite. Freshness is reported with evidence, never assumed.
+* **AI where it removes engineering time, and only there.** AI drafts connectors, mappings and edge-case scenarios. The engine and a conformance kit prove them against the real system before anything is activated.
 
-## Core capabilities
+> **Project status:** active development. NeoWeave AI has not yet been connected to a live ERP. Everything listed under "Proven today" is verified by automated tests on simulated sources; the roadmap below shows how live proof will be added.
 
-| Capability | What it addresses |
-| --- | --- |
-| **Verified synchronization** | Avoids publishing partially trusted or inconsistent business data. |
-| **Freshness Guardian** | Prioritizes synchronization work using freshness, workload pressure, and API constraints, targeting near-real-time updates where feasible. |
-| **Adaptive Reliability Feedback Loop (ARFL)** | Captures integration anomalies and turns them into repeatable offline regression scenarios. Learning and validation are controlled rather than self-deploying code changes. |
-| **Tenant-aware boundaries** | Designs for separation of customer data, source identities, and operational workloads. |
-| **Recovery-oriented workflows** | Handles retries, uncertain remote outcomes, and evidence-driven recovery. |
-| **Observability** | Makes incidents, synchronization status, and reliability signals visible for operators. |
+## Where AI is used, and where it is never used
+
+| Integration bottleneck | AI role | Verification before it counts |
+| --- | --- | --- |
+| Understanding a new ERP and its customizations | Read the API description and sample records; explain objects in business terms | Read-only proposal |
+| Mapping design | Propose mappings with their rationale | Deterministic preview and human review |
+| Edge-case discovery | Generate ERP-specific scenarios | Only results observed on the real system count |
+| Connector drafting for a new ERP | Draft a connector profile from the API description | Must pass the conformance kit |
+| Failure triage | Explain an incident and draft a regression test and a fix | Replay check and human approval |
+| Per-record synchronization | **Never AI** | Deterministic engine |
+| Authority to write to an ERP | **Never AI** | Approval evidence and exact-intent journal |
+
+## Proven today, and not yet
+
+**Proven today** (automated tests on simulated sources, run on Windows and Linux with Python 3.11 to 3.13 for every change):
+- Purchase-order readers only see accepted, immutable versions, including after an interrupted publication.
+- Two linked sources keep their respective field ownership.
+- An approved write whose acknowledgment is lost is reconciled by looking it up, not by blindly retrying.
+- Freshness Guardian labels the evidence behind its freshness figures and is exercised in virtual-clock workloads.
+- The Adaptive Reliability Feedback Loop (ARFL) turns captured failures into repeatable offline regression cases.
+- The mapping assistant drafts and previews a mapping, then requires independent review before activation.
+
+**Not yet proven:**
+- Connection to a live ERP. The first connectors target free test systems (see the roadmap).
+- Multi-host operation. The current engine runs on a single host.
+- Live AI model performance. The assistant's default provider is a deterministic stand-in.
+- A 120-second end-to-end freshness target, or millions of records under a representative workload. Both remain design goals.
+
+Every public statement about NeoWeave maps to an entry in a private evidence ledger that records its status and proof.
+
+## Roadmap
+
+| Horizon | Focus | Status |
+| --- | --- | --- |
+| **Foundations** (Dec 2026 to mid-Jan 2027) | Honesty pass, evidence ledger and architecture map | ✅ Done |
+| | Connector contract: one declared, validated description of what each ERP can do | 🔄 In progress |
+| | Core consolidation around one verified read path | Planned |
+| | Conformance kit: known failure patterns turned into tests every connector must pass | Planned |
+| **Proven on real ERPs** (mid-Jan to May 2027) | Free test bench: ERPNext, Odoo, SAP S/4HANA sandbox (read), Microsoft Business Central | Planned |
+| | Protocol adapters: REST, OData, JSON-RPC | Planned |
+| | AI that earns its place: ERP understanding, mapping, edge-case discovery and connector drafting, each measured against a version without AI | Planned |
+| **Platform** (later) | Multi-host engine, connector catalogue, safe access for AI agents | Depends on validation with real users |
+
+The main measure of progress is **time to a verified integration**: how long it takes, from credentials for a new ERP object, to publish the first verified document and pass the applicable conformance scenarios on the live system.
+
+## How it is built
+
+NeoWeave is built with AI-assisted engineering under independent audit:
+- one AI implements each work order as a separate pull request;
+- a second AI audits every change against the project's invariants and evidence ledger, and can fix what it finds, while whoever writes code never approves it;
+- the human product owner sets the scope and decides every merge.
 
 ## How the pieces fit together
 
@@ -37,30 +81,18 @@ Rather than treating integration as simple record transfer, the project explores
 
 The diagram is a **conceptual public overview**, not a representation of confidential implementation details.
 
-## Real-time, with correctness first
-
-NeoWeave AI targets **fresh, timely enterprise data**, but it does not treat *real-time* as an unconditional promise. Network behavior, ERP availability, rate limits, and source-side contracts impose practical limits. The Freshness Guardian focuses available capacity on the work that most needs attention while preserving correctness safeguards.
-
-## Designed for scale
-
-The long-term design goal is to support **millions of records across heterogeneous enterprise systems and multiple tenants**. Synthetic tests and benchmarks are part of development, but synthetic queue admission is not the same as proven end-to-end production throughput.
-
 ## What this repository contains
 
-- A product-facing overview of NeoWeave AI
+- A product-facing overview of NeoWeave AI and its roadmap
 - A high-level, non-sensitive architecture diagram
 - A static website suitable for GitHub Pages
-- A transparent statement of development status and claim boundaries
+- A log of public updates ([UPDATES.md](UPDATES.md))
 
-**It does not contain the private integration engine**, including Python services, mapping logic, operational rules, configurations, tenant records, private tests, credentials, or proprietary source code.
+**It does not contain the private integration engine**: no source code, tests, schemas, mapping logic, recovery algorithms, AI prompts, configurations, tenant records or credentials.
 
 ## View the website
 
-After GitHub Pages is enabled for this repository, the public product website will be available at:
-
 **https://Khaled-NasrElDin.github.io/NeoWeave-AI-showcase/**
-
-In GitHub: **Settings → Pages → Build and deployment → Deploy from a branch → `main` → `/docs` → Save**.
 
 ## Project and intellectual property
 

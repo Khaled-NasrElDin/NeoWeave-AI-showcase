@@ -12,6 +12,14 @@
 - [ ] Inspect the Git commit history before publishing.
 - [ ] Check that links do not reveal a private GitHub repository or service endpoint.
 
+## Before every update
+
+- [ ] The update follows a merged work order in the private repository and adds a visible capability, new proof or a new measurement.
+- [ ] Every statement matches an entry marked PROVEN or PARTIAL in the private evidence ledger; anything not yet proven appears only under the roadmap.
+- [ ] Leak scan passed: no source files or code beyond short illustrative pseudo-code, no tests, schemas, prompts, configurations, logs with non-synthetic data, secrets, local file paths, or links to the private repository.
+- [ ] One contributor drafts the update; the other checks it; the product owner approves publication.
+- [ ] `UPDATES.md` has a dated entry for the change.
+
 ## What visitors can still copy
 
 Everything in a **public** GitHub repository is readable and downloadable, including this static HTML/CSS, SVG diagrams, and documentation. This template protects the private engine by not including it. It is **not** copy protection, a DRM mechanism, or a guarantee against imitation.
