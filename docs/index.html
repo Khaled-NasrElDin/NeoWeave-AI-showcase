@@ -3,26 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="NeoWeave AI: connect any ERP that has an API. AI drafts the integration; a deterministic engine proves it before anything is trusted or written.">
+  <meta name="description" content="NeoWeave AI: an ERP integration engine that only publishes verified data, never retries a write blindly, and keeps every field with its owner. Try the interactive simulation.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0b1220">
-  <title>NeoWeave AI | AI-drafted, engine-proven ERP integration</title>
+  <title>NeoWeave AI | ERP integration you can verify</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="demo.css">
 </head>
 <body>
   <div class="glow glow-one" aria-hidden="true"></div><div class="glow glow-two" aria-hidden="true"></div>
   <header class="site-nav wrap">
     <a class="wordmark" href="#home" aria-label="NeoWeave AI home"><span class="logo-mark">N<span>W</span></span><span>NeoWeave <em>AI</em></span></a>
-    <nav aria-label="Main navigation"><a href="#platform">Platform</a><a href="#ai">AI</a><a href="#roadmap">Roadmap</a><a href="#architecture">Architecture</a><a href="#principles">Engineering</a><a href="#contact" class="nav-contact">Connect <span aria-hidden="true">↗</span></a></nav>
+    <nav aria-label="Main navigation"><a href="#platform">Platform</a><a href="demo.html">Try it</a><a href="#stack">Stack</a><a href="#architecture">Architecture</a><a href="#principles">Engineering</a><a href="https://www.linkedin.com/in/khaled-nasreldin/" class="nav-contact">Connect <span aria-hidden="true">↗</span></a></nav>
   </header>
   <main id="home">
     <section class="hero wrap">
       <div class="hero-content">
-        <div class="eyebrow"><span class="signal-dot"></span> ERP integration: drafted by AI, proven by the engine</div>
-        <h1>Any ERP.<br><span>Proven integrations.</span></h1>
-        <p class="hero-description">NeoWeave AI aims to connect any ERP that has an API. <strong>AI drafts the connector, the mapping and the edge cases; a deterministic engine proves them</strong> on the real system before anything is trusted, published or written.</p>
-        <div class="actions"><a class="primary-button" href="#platform">Explore the platform <span>↗</span></a><a class="secondary-button" href="https://github.com/Khaled-NasrElDin/NeoWeave-AI-showcase">View project overview <span>↗</span></a></div>
-        <p class="status-note">Active engineering project · Not yet connected to a live ERP · Private implementation</p>
+        <div class="eyebrow"><span class="signal-dot"></span> ERP integration you can verify</div>
+        <h1>Trusted ERP data.<br><span>Proven by the engine.</span></h1>
+        <p class="hero-description">NeoWeave AI is an ERP integration engine built for the cases that break ordinary connectors. <strong>It publishes only verified data, never retries a write blindly, keeps every field with its owner, and turns failures into regression tests.</strong> AI assists with mapping design, under human review.</p>
+        <div class="actions"><a class="primary-button" href="demo.html">Try the simulation <span>↗</span></a><a class="secondary-button" href="https://github.com/Khaled-NasrElDin/NeoWeave-AI-showcase">View project overview <span>↗</span></a></div>
+        <p class="status-note">Verified by automated tests on simulated ERP sources · Not yet connected to a live ERP · Private implementation</p>
       </div>
       <div class="visual" role="img" aria-label="Illustration of enterprise applications flowing through a central trustworthy integration network">
         <div class="visual-head"><span class="tiny-light"></span><span>NEOWEAVE / INTEGRATION FABRIC</span><span>LIVE DESIGN CONCEPT</span></div>
@@ -34,7 +35,7 @@
         <div class="visual-foot"><span>CONTRACT-AWARE</span><span>TENANT-ISOLATED</span><span>RESILIENCE-FIRST</span></div>
       </div>
     </section>
-    <section class="valuebar wrap" aria-label="Project design objectives"><div><strong>Correctness</strong><span>before publication</span></div><div><strong>Freshness</strong><span>with evidence</span></div><div><strong>Recovery</strong><span>from ambiguous failures</span></div><div><strong>AI</strong><span>that earns its place</span></div></section>
+    <section class="valuebar wrap" aria-label="Project design objectives"><div><strong>Correctness</strong><span>before publication</span></div><div><strong>Freshness</strong><span>with evidence</span></div><div><strong>Recovery</strong><span>from ambiguous failures</span></div><div><strong>AI</strong><span>under human review</span></div></section>
     <section id="platform" class="section wrap"><div class="section-intro"><p class="kicker">THE PLATFORM</p><h2>Not just moving data.<br><span>Making every transfer count.</span></h2><p>Real enterprise integrations fail in ways that simple API connectors do not anticipate. NeoWeave focuses on the hard cases: partial responses, uncertain outcomes, stale data, rate limits, and system boundaries.</p></div><div class="feature-grid">
       <article class="feature-card standout"><span class="feature-icon">◎</span><div class="feature-label">01 / DATA INTEGRITY</div><h3>Verified synchronization</h3><p>Protect trusted business state with contract-aware checks and coherent publication boundaries.</p><div class="card-tag">TRUST BEFORE SPEED</div></article>
       <article class="feature-card"><span class="feature-icon">◷</span><div class="feature-label">02 / DATA FRESHNESS</div><h3>Freshness Guardian</h3><p>Prioritize synchronization work based on data freshness, system capacity, and API constraints.</p><div class="card-tag">EVIDENCE-LABELED</div></article>
@@ -43,11 +44,17 @@
       <article class="feature-card"><span class="feature-icon">↺</span><div class="feature-label">05 / RECOVERY</div><h3>Resilient operations</h3><p>Treat uncertain writes, retries, and recovery as first-class engineering concerns.</p><div class="card-tag">EVIDENCE-DRIVEN</div></article>
       <article class="feature-card"><span class="feature-icon">◈</span><div class="feature-label">06 / VISIBILITY</div><h3>Operational observability</h3><p>Expose integration status, incidents, and reliability signals to help teams understand what changed and why.</p><div class="card-tag">SYSTEM CLARITY</div></article>
     </div></section>
-    <section id="ai" class="section wrap principles"><div class="section-intro"><p class="kicker">WHERE AI FITS</p><h2>AI does the engineering work.<br><span>The engine decides what is true.</span></h2><p>AI is used at design time and when something breaks. It never processes individual records and never holds the authority to write to an ERP. Every AI feature is measured against a version without AI.</p></div><div class="principle-grid"><div class="principle"><span>01</span><h3>AI drafts</h3><p>Understanding a new ERP, proposing mappings, discovering edge cases, drafting connectors, explaining incidents.</p></div><div class="principle"><span>02</span><h3>The engine proves</h3><p>Deterministic previews, reviewed fixtures and a conformance kit run against the real system decide what is activated.</p></div><div class="principle"><span>03</span><h3>AI never writes</h3><p>Writes to an ERP leave only from an approved, exact-intent journal. Unknown outcomes are looked up, never blindly retried.</p></div></div></section>
-    <section id="roadmap" class="section wrap principles"><div class="section-intro"><p class="kicker">ROADMAP</p><h2>From simulated sources<br><span>to real ERPs.</span></h2><p>Guarantees are verified today by automated tests on simulated sources, on Windows and Linux. The next steps add live proof on free test systems.</p></div><div class="principle-grid"><div class="principle"><span>NOW</span><h3>Foundations</h3><p>Evidence ledger and architecture map done. Connector contract in progress, then core consolidation and a conformance kit built from known failure patterns.</p></div><div class="principle"><span>NEXT</span><h3>Proven on real ERPs</h3><p>ERPNext, Odoo, SAP S/4HANA sandbox and Business Central, through REST, OData and JSON-RPC adapters, with AI features that must beat a no-AI baseline.</p></div><div class="principle"><span>LATER</span><h3>Platform</h3><p>Multi-host engine, connector catalogue and safe access for AI agents, depending on validation with real users.</p></div></div></section>
+    <section id="stack" class="section wrap"><div class="section-intro"><p class="kicker">TECHNOLOGY</p><h2>Stack and <span>engineering.</span></h2><p>A small, deliberate stack. The reliability core depends on nothing but the Python standard library, which keeps its behavior easy to test and reason about.</p></div><div class="stack-grid">
+      <div class="stack-item"><h3>Reliability core</h3><p>Python 3.11 to 3.13, standard library only. Immutable versions, exact-intent write journal, field ownership, tenant isolation, freshness evidence.</p></div>
+      <div class="stack-item"><h3>Storage</h3><p>SQLite as the durable store, with crash-safe publication: an interrupted write never exposes partial data.</p></div>
+      <div class="stack-item"><h3>API layer</h3><p>FastAPI, Pydantic v2 and SQLAlchemy 2, served by Uvicorn; HTTPX for outbound calls.</p></div>
+      <div class="stack-item"><h3>AI assistance</h3><p>Provider-agnostic mapping assistant. Default provider is a deterministic stand-in; an optional external model provider is off by default. No model runs in the per-record path.</p></div>
+      <div class="stack-item"><h3>Operator console</h3><p>HTML, CSS and vanilla JavaScript: integration status, incidents, freshness evidence and mapping review.</p></div>
+      <div class="stack-item"><h3>Quality</h3><p>pytest regression suite of several hundred tests, including crash-recovery tests in separate processes, run by GitHub Actions on Ubuntu and Windows with Python 3.11, 3.12 and 3.13 for every change.</p></div>
+    </div></section>
     <section id="architecture" class="section wrap architecture-section"><div class="section-intro"><p class="kicker">HIGH-LEVEL ARCHITECTURE</p><h2>Designed around <span>trust.</span></h2><p>A conceptual view of the platform's responsibilities, intentionally separate from the private implementation.</p></div><div class="architecture-panel"><img src="architecture.svg" alt="High-level NeoWeave architecture from enterprise sources through a contract-aware integration core to trusted destinations, supported by Freshness Guardian and offline reliability learning." loading="lazy"></div></section>
-    <section id="principles" class="section wrap principles"><div class="section-intro"><p class="kicker">ENGINEERING PHILOSOPHY</p><h2>Ambitious by design.<br><span>Precise about evidence.</span></h2></div><div class="principle-grid"><div class="principle"><span>01</span><h3>Correctness over shortcuts</h3><p>An HTTP success is not proof of a valid business outcome.</p></div><div class="principle"><span>02</span><h3>Learning with guardrails</h3><p>Reliability feedback generates repeatable tests; it does not silently deploy self-written fixes.</p></div><div class="principle"><span>03</span><h3>Scale with proof</h3><p>Millions of records are a design ambition, not a claim of verified production throughput.</p></div></div></section>
-    <section id="contact" class="contact wrap"><div><p class="kicker">WHAT'S NEXT</p><h2>Building the infrastructure<br><span>behind better integrations.</span></h2><p>NeoWeave AI is under active development: the connector contract is being built now, followed by a free test bench of real ERPs. The engine's implementation remains private; this public showcase shares the vision, the architecture and verified progress.</p></div><a href="https://www.linkedin.com/in/khaled-nasreldin/" class="primary-button">Connect on LinkedIn <span>↗</span></a></section>
+    <section id="principles" class="section wrap principles"><div class="section-intro"><p class="kicker">ENGINEERING PHILOSOPHY</p><h2>Ambitious by design.<br><span>Precise about evidence.</span></h2></div><div class="principle-grid"><div class="principle"><span>01</span><h3>Correctness over shortcuts</h3><p>An HTTP success is not proof of a valid business outcome.</p></div><div class="principle"><span>02</span><h3>Learning with guardrails</h3><p>Reliability feedback generates repeatable tests; it does not silently deploy self-written fixes.</p></div><div class="principle"><span>03</span><h3>Evidence over claims</h3><p>Every public statement about the engine maps to an automated test or a recorded measurement.</p></div></div></section>
+    <section id="contact" class="contact wrap"><div><p class="kicker">TRY IT</p><h2>See the engine's behaviors<br><span>in your browser.</span></h2><p>Six interactive scenarios: verified publication, safe write-back, field ownership, Freshness Guardian, learning from failures and AI-assisted mapping. The engine's implementation remains private.</p></div><a href="demo.html" class="primary-button">Open the simulation <span>↗</span></a></section>
   </main>
   <footer class="wrap"><span>© 2026 NeoWeave AI. All rights reserved.</span><span>Public showcase · Private engine</span></footer>
 </body>

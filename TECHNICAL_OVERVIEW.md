@@ -4,7 +4,7 @@ This document explains architectural principles without publishing source code, 
 
 ## Why reliable integration is hard
 
-Enterprise systems can disagree, produce partial data, respond with domain errors despite HTTP success, throttle requests, acknowledge writes ambiguously, and deliver updates out of order. Every customer's ERP is also customized differently. A dependable integration platform must distinguish transport success from business correctness, and must learn each ERP's real behavior instead of assuming it.
+Enterprise systems can disagree, produce partial data, respond with domain errors despite HTTP success, throttle requests, acknowledge writes ambiguously, and deliver updates out of order. A dependable integration platform must distinguish transport success from business correctness.
 
 ## Design principles
 
@@ -32,20 +32,18 @@ Freshness Guardian prioritizes work using age, workload pressure, and API constr
 
 The Adaptive Reliability Feedback Loop (ARFL) turns observed anomalies into isolated, repeatable test cases and validates proposed treatments offline. The runtime never rewrites or redeploys its own code.
 
-## From "works on my simulator" to "any ERP"
+## AI assistance
 
-Connecting many ERPs does not scale by hand-writing one connector after another. NeoWeave's direction is:
+The mapping assistant profiles a source and drafts a field mapping with its reasoning. A draft is only a proposal: it is previewed on sample records and approved by an independent reviewer before activation. No model runs in the per-record path, and no model holds the authority to write to an ERP.
 
-1. **A connector contract.** Each connector declares what its ERP can really do: how it reports changes, whether a document can be read consistently in one call, whether updates can be conditional, whether the outcome of a write can be looked up, and its request limits. Anything not declared is treated as unsupported. The engine adapts its guarantees to the declared capabilities.
-2. **Protocol adapters rather than ERP adapters.** One adapter per protocol family (OData, REST, JSON-RPC, later files and EDI) covers the transport for many ERPs.
-3. **A conformance kit.** The project's catalogue of known integration failure patterns becomes executable scenarios that run against a real ERP instance and produce a capability profile for it.
-4. **AI-drafted connectors, proven by the kit.** From an ERP's own API description and sample records, AI drafts the connector profile, the mapping and ERP-specific edge cases. Only what passes the conformance kit on the real system is trusted.
+## Stack
 
-In this design, each capability carries an evidence level: *declared* by its author, *recorded* from a real system, or *verified* by the conformance kit. The connector contract is in development; the conformance kit and live connectors are on the roadmap.
-
-## Where AI fits
-
-AI is used at design time (understanding an ERP, proposing mappings, drafting connectors and edge cases) and at exception time (explaining incidents, drafting regression tests and fixes). It is never used to process individual records and never holds the authority to write to an ERP. Every AI feature is measured against a version without AI and is enabled by default only if it does better.
+- **Reliability core:** Python 3.11 to 3.13, standard library only.
+- **Storage:** SQLite durable store with crash-safe publication.
+- **API layer:** FastAPI, Pydantic v2, SQLAlchemy 2, Uvicorn, HTTPX.
+- **AI assistance:** provider-agnostic; deterministic stand-in by default, optional external provider off by default.
+- **Operator console:** HTML, CSS, vanilla JavaScript.
+- **Quality:** pytest regression suite of several hundred tests, including crash-recovery tests in separate processes; GitHub Actions on Ubuntu and Windows with Python 3.11, 3.12 and 3.13 for every change.
 
 ## High-level architecture
 
@@ -58,7 +56,7 @@ AI is used at design time (understanding an ERP, proposing mappings, drafting co
 
 ## Evidence and scale claims
 
-NeoWeave AI is an active engineering project. Its guarantees are verified today by automated tests on simulated sources, run on Windows and Linux for every change. It has not yet been connected to a live ERP. Synthetic queue admission, isolated test execution and targeted benchmarks are not production-scale ERP throughput: the goals of a 120-second end-to-end freshness target and of millions of records remain design goals until representative end-to-end evidence is published.
+The functions described here are verified by automated tests on simulated ERP sources, run on Windows and Linux for every change. The engine has not yet been connected to a live ERP. Synthetic benchmarks are not production-scale ERP throughput, and no end-to-end freshness target or record volume is claimed.
 
 ## Responsible public disclosure
 
