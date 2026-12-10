@@ -43,7 +43,7 @@ The mapping assistant profiles a source and drafts a field mapping with its reas
 - **API layer:** FastAPI, Pydantic v2, SQLAlchemy 2, Uvicorn, HTTPX.
 - **AI assistance:** provider-agnostic; deterministic stand-in by default, optional external provider off by default.
 - **Operator console:** HTML, CSS, vanilla JavaScript.
-- **Quality:** pytest regression suite of several hundred tests, including crash-recovery tests in separate processes; GitHub Actions on Ubuntu and Windows with Python 3.11, 3.12 and 3.13 for every change.
+- **Quality:** pytest regression suite of more than 1,100 tests, including crash-recovery tests in separate processes, written to pass on Linux and Windows with Python 3.11, 3.12 and 3.13.
 
 ## High-level architecture
 
@@ -56,7 +56,7 @@ The mapping assistant profiles a source and drafts a field mapping with its reas
 
 ## Evidence and scale claims
 
-The functions described here are verified by automated tests on simulated ERP sources, run on Windows and Linux for every change. The engine has not yet been connected to a live ERP. Synthetic benchmarks are not production-scale ERP throughput, and no end-to-end freshness target or record volume is claimed.
+The functions described here are verified by automated tests on simulated ERP sources. The engine has not yet been connected to a live ERP. Synthetic benchmarks are not production-scale ERP throughput, and no end-to-end freshness target or record volume is claimed.
 
 ## Responsible public disclosure
 
