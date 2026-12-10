@@ -40,7 +40,7 @@ The [interactive simulation](https://Khaled-NasrElDin.github.io/NeoWeave-AI-show
 | API layer | FastAPI, Pydantic v2, SQLAlchemy 2, Uvicorn, HTTPX |
 | AI assistance | Provider-agnostic mapping assistant; deterministic stand-in by default, optional external model provider off by default |
 | Operator console | HTML, CSS, vanilla JavaScript |
-| Quality | pytest regression suite of several hundred tests, including crash-recovery tests in separate processes; GitHub Actions on Ubuntu and Windows, Python 3.11, 3.12 and 3.13, for every change |
+| Quality | pytest regression suite of more than 1,100 tests, including crash-recovery tests in separate processes; written to pass on Linux and Windows with Python 3.11, 3.12 and 3.13 |
 
 ## How the pieces fit together
 
